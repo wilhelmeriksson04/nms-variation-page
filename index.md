@@ -174,6 +174,22 @@ Pressing Play gives you a whole solar system from one seed. There's a star in th
 
 *Figure 10. Seeds 1, 2 and 7 before the scale-up. Left: the whole system. Right: planet 5 of the same seed.*
 
+The clips below are all from seed 4, which is the seed my scene is set to. They're rendered frame by frame from the hidden copy, like the pictures, and each frame waits a moment for the ground around the camera to finish building. So they show what the world looks like, but they don't show the frame rate or the way the ground pops in while you fly. Clip 1 goes through the ten planets of the system one by one.
+
+<div>
+<video autoplay loop muted playsinline controls preload="metadata" poster="assets/clips/planets.jpg" style="max-width: 100%;">
+<source src="assets/clips/planets.mp4" type="video/mp4">
+</video>
+</div>
+
+*Clip 1. The ten planets of seed 4. Each of them gets its landscape type, sea, atmosphere and colours from the seed, and four of them got rings.*
+
+A different seed gives a different system. Clip 2 steps through seeds 1 to 8 and shows the third planet of each one.
+
+![The third planet of eight different seeds, shown one after the other](assets/clips/seeds.gif)
+
+*Clip 2. The third planet in seeds 1 to 8.*
+
 From space you can see a planet's continents, its sea and its clouds through the edge of the atmosphere (Figures 11 and 12). All of that comes from values that were drawn for that planet: its radius, the level and type of its sea, the depth and colour of its atmosphere, and the landscape type that sets how tall and how sharp the terrain can get.
 
 ![A planet from space with pale continents in a blue sea and a bright blue rim of atmosphere](assets/images/atmosphere-3-planet-from-space.png)
@@ -183,6 +199,16 @@ From space you can see a planet's continents, its sea and its clouds through the
 ![A planet from space half covered in cream-coloured clouds, with sea and land between them and a blue halo](assets/images/clouds-2-planet-from-space.png)
 
 *Figure 12. The cloud layer seen from space.*
+
+Clip 3 follows the camera from space down to the ground on the third planet of the system. It starts 350 km above the surface, passes the ring, goes through the cloud layer and lands on a slope above a bay, and at the end it turns toward the star.
+
+<div>
+<video controls loop muted playsinline preload="none" poster="assets/clips/descent.jpg" style="max-width: 100%;">
+<source src="assets/clips/descent.mp4" type="video/mp4">
+</video>
+</div>
+
+*Clip 3. From space to the ground on planet 3 of seed 4, 33 seconds. Press play to start it.*
 
 Once you're down on the ground you see the landscape itself. Where the terrain is mountainous there are long ridged ranges (Figure 13), and a scorched planet can have a sea of lava (Figure 14). The sky takes its colour from the planet's own atmosphere and turns red and yellow at the horizon when the star is low (Figures 15 and 16). Since the ground is a 3D density field it can fold over itself into overhangs and now and then an arch (Figure 17), and the cave system from the previous section runs underneath it.
 
@@ -206,13 +232,65 @@ Once you're down on the ground you see the landscape itself. Where the terrain i
 
 *Figure 17. Ground with a small arch on the ridge, which a heightmap couldn't produce.*
 
+Clip 4 is a low flight along the coast where Clip 3 ends, 45 metres above the ground.
+
+<div>
+<video controls loop muted playsinline preload="none" poster="assets/clips/flyover.jpg" style="max-width: 100%;">
+<source src="assets/clips/flyover.mp4" type="video/mp4">
+</video>
+</div>
+
+*Clip 4. Flying along the coast of the same planet at 150 metres per second. The dark arc in the sky is the planet's ring. Press play to start it.*
+
 Some planets have rings, built from dozens of thin bands with gaps between them, and the planet casts a shadow on them (Figure 18).
 
 ![Rings of several planets, before on the left and after on the right, where the new rings have many thin bands and a shadow from the planet](assets/images/rings-1-old-and-new.png)
 
 *Figure 18. Rings before (left) and after (right) they were rebuilt with many thin bands and a shadow from the planet.*
 
-The part of the build that has most to do with my question is the analysis panel. You open it with Left Alt, and for whichever planet or moon is closest to the camera it lists each parameter with the value that was drawn and says whether that value is low, mid or high in its range. It also shows what kind of sea the planet has, and ends with a line that picks out the values that stand out.
+The planets and moons move the whole time, but too slowly to see in a short clip, so I sped the orbits up for the last two. In Clip 5 time runs about 1,900 times faster and the two moons of planet 4 go round it. Clip 6 shows the inner planets going round the star at about 1,000 times the normal speed.
+
+<div>
+<video autoplay loop muted playsinline controls preload="metadata" poster="assets/clips/moons.jpg" style="max-width: 100%;">
+<source src="assets/clips/moons.mp4" type="video/mp4">
+</video>
+</div>
+
+*Clip 5. Planet 4 of seed 4 with its ring and two moons, about 1,900 times faster than in the game. The camera turns with the planet, which is why the stars move.*
+
+![The star with planets and their moons going round it](assets/clips/orbits.gif)
+
+*Clip 6. The inner planets and their moons in orbit round the star, about 1,000 times faster than in the game.*
+
+The part of the build that has most to do with my question is the analysis panel. You open it with Left Alt, and for whichever planet or moon is closest to the camera it lists each parameter with the value that was drawn and says whether that value is low, mid or high in its range. It also shows what kind of sea the planet has, and ends with a line that picks out the values that stand out. This is the part of the panel's text that describes planet 3 of seed 4, the planet in Clips 3 and 4:
+
+```
+Landscape mountains
+Biome cold  (distance from the star's surface 3178218 m, warmth 0.79)
+Radius 159373.8 m  low  (planet size)
+Terrain height 1849.49 m  high  (height of the mountains and depth of the sea floor)
+Feature size 4564.46 m  low  (how wide the hills are)
+Octaves 12  high  (layers of fine bumps)
+Gain 0.56  high  (how strong the fine bumps are)
+Sharpness 1  high  (how mountainous: low rolling hills or tall ridged ranges, biome shifted it +0.06)
+Warp 320.42 m  low  (how much the ground folds over)
+Overhang 247.93 m  mid  (ledges and leaning rock)
+Cave scale 397.22 m  low  (distance between tunnels)
+Cave width 0.09  low  (how wide the tunnels are)
+Cave depth 715.23 m  low  (how deep caves reach)
+Colour patch size 2242.3 m  mid  (how big the colour patches are)
+Peak line 0.7  high  (how low the peak colour starts)
+Lumpiness none  (big lumps that change the outline)
+Crater depth none  (round dents)
+Terrace steps none  (stairs in the hills)
+Colour bands 0.46  low  (stripes of colour)
+Accent patches 0.43  mid  (patches of a second colour)
+Sea water  (level +10 m from the mean radius; ground below it is under the sea)
+Atmosphere 72323 m deep (45 % of the radius), density 2.04 (1 is the Earth's), blue sky, haze 0.8 (1 is the Earth's)
+Polar caps none  (white or pale ground near the poles)
+Ring 208169 to 256702 m from the centre
+Stands out: low radius, high terrain height, low feature size, high octaves, high gain, high sharpness, low warp, low cave scale, low cave width, low cave depth, high peak line, low colour bands
+```
 
 ## VI. Reflection
 
@@ -228,7 +306,7 @@ I noticed two more things during the build, but I haven't tested either of them 
 
 I never recorded any observations from the game itself, which is why nothing in this article is labelled Observed. I didn't read the game's data files either, so I don't know what its real parameter ranges are. The analysis panel tells you which values a planet got and which of them are unusual, but it doesn't measure how much each value changes the way the planet looks. That means it answers "which parameters were drawn" better than "which parameters caused the variation". My choice of surface nets is also based on what I read, since I never ran a test of my own against marching cubes.
 
-The build has limits that I know about. The levels of detail swap in a single frame, so you can see the ground pop. On the biggest planets a float is only accurate to about 30 mm at the surface, and the camera shakes by up to 125 mm per frame when it should be standing still. Tunnels end in dark rock after about 250 metres, the star is much bigger in the sky than it should be, and the orbits are copied from our own solar system and not from anything I know about the game. Most of my measurements were also made in the hidden copy of the project, without real keyboard and mouse input, and the pictures are rendered from that copy.
+The build has limits that I know about. The levels of detail swap in a single frame, so you can see the ground pop. On the biggest planets a float is only accurate to about 30 mm at the surface, and the camera shakes by up to 125 mm per frame when it should be standing still. Tunnels end in dark rock after about 250 metres, the star is much bigger in the sky than it should be, and the orbits are copied from our own solar system and not from anything I know about the game. Most of my measurements were also made in the hidden copy of the project, without real keyboard and mouse input, and the pictures and clips are rendered from that copy.
 
 ### What I would do differently
 
