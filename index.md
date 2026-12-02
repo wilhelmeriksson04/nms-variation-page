@@ -22,7 +22,7 @@ An answer is worth having because of the scale Hello Games works at. Sean Murray
 
 That's the reason for the build. In my generator a seed gives a star and a set of planets, and an in-game panel lists, for the planet nearest the camera, which parameters were drawn and where each one sits in its range. It can't show how No Man's Sky really does it, but it can show which parameters carry the variation in a simplified version made from what the game is documented or inferred to do, and that's the part of the question I can answer with evidence of my own.
 
-I kept the scope small and chose each limit on purpose. In scope are a seed that gives every planet a set of parameters drawn between a minimum and a maximum, layered noise whose settings differ per planet, a planet radius of 80 to 320 km, continents, ocean basins and mountain ranges, a 3D density field so that caves and overhangs can exist, and the analysis panel. The star, orbits and moons follow from my decision on 14 October that a seed should make a whole system, and biome, sea, atmosphere, clouds and rings are further parameters that vary from planet to planet. Left out are the cube-to-sphere storage that No Man's Sky uses, smooth blending between levels of detail, rivers, resource deposits, a dedicated arch feature, foliage, creatures, buildings and multiplayer, and I make no attempt to match the game's real values.
+I kept the scope small and chose each limit on purpose. In scope are a seed that gives every planet a set of parameters drawn between a minimum and a maximum, layered noise whose settings differ per planet, a planet radius of 80 to 320 km, continents, ocean basins and mountain ranges, a 3D density field so that caves and overhangs can exist, and the analysis panel. The star, orbits and moons follow from my early decision that a seed should make a whole system, and biome, sea, atmosphere, clouds and rings are further parameters that vary from planet to planet. Left out are the cube-to-sphere storage that No Man's Sky uses, smooth blending between levels of detail, rivers, resource deposits, a dedicated arch feature, foliage, creatures, buildings and multiplayer, and I make no attempt to match the game's real values.
 
 ## III. Research
 
@@ -60,21 +60,21 @@ The structure is documented and the numbers aren't, so my generator copies the s
 
 ## IV. Knowledge transfer
 
-This section follows my daily logbook in the order things happened, and then continues past the last logbook entry with the work that came after it. Numbers from my own build carry a label of their own: **Measured** is a number from a test run, **Seen** is something visible in a picture, and **Reasoned** is worked out from the code without a test. Most of the measurements come from a second copy of the project that runs in a hidden Unity and is driven by script, a setup I describe under 25 October.
+This section follows my daily logbook in the order things happened, and then continues past the last logbook entry with the work that came after it. Numbers from my own build carry a label of their own: **Measured** is a number from a test run, **Seen** is something visible in a picture, and **Reasoned** is worked out from the code without a test. Most of the measurements come from a second copy of the project that runs in a hidden Unity and is driven by script, a setup I describe below.
 
-### 12 to 16 October: sources and the first decision
+### Sources and the first decision
 
-The question was approved on the first day, and my own logbook entry calls it "not very well thought through", which section VI comes back to. That day I found the two GDC talks and the modding wiki page, whose Min and Max settings gave me names of parameters to start from. On 13 October I watched Murray's talk and found the GPU Gems chapter.
+The question was approved on the first day, and my own logbook entry calls it "not very well thought through", which section VI comes back to. The same day I found the two GDC talks and the modding wiki page, whose Min and Max settings gave me names of parameters to start from. The day after, I watched Murray's talk and found the GPU Gems chapter.
 
-The first real decision came on 14 October, in the first meeting with my supervisor Mikael Litendahl. The choice was between watching planets from a distance and being able to go down to the surface, and going down means voxels. We settled that a seed should create a whole solar system with voxel-based planets, so that caves and overhangs can exist, because a heightmap stores one height per point and can't fold over itself. I watched McKendrick's talk on 15 October and spent the next day on dual contouring, enough to understand that voxel data can be turned into a triangle mesh and that my version would be much simpler than the one in the talk.
+The first real decision came in the first meeting with my supervisor Mikael Litendahl. The choice was between watching planets from a distance and being able to go down to the surface, and going down means voxels. We settled that a seed should create a whole solar system with voxel-based planets, so that caves and overhangs can exist, because a heightmap stores one height per point and can't fold over itself. I then watched McKendrick's talk and spent the next day on dual contouring, enough to understand that voxel data can be turned into a triangle mesh and that my version would be much simpler than the one in the talk.
 
-### 19 to 23 October: a voxel world that could be measured
+### A voxel world that could be measured
 
-At the second supervisor meeting, on 19 October, the meshing choice narrowed to marching cubes and surface nets. The first is simpler and better documented, and the second gives better results. The meeting also made clear that I would need to stream voxels and use some form of level of detail (LOD), and it gave me a goal for the next meeting: a Unity scene with voxel support, an LOD method and a stress test.
+At the second supervisor meeting the meshing choice narrowed to marching cubes and surface nets. The first is simpler and better documented, and the second gives better results. The meeting also made clear that I would need to stream voxels and use some form of level of detail (LOD), and it gave me a goal for the next meeting: a Unity scene with voxel support, an LOD method and a stress test.
 
-I created the Unity 6.6 project, ThesisVoxels, on 20 October. The first test world followed on 22 October, a flat voxel plane that generated everything at once with no chunks and no LOD, and it was the least optimised thing I had ever run in play mode. A day later it sat in an octree with LOD, a vertex shader and a renderer that drew chunks of 32 by 32 by 32 voxels. Every run still gave the same terrain, so seeds were next.
+I created the Unity 6.6 project, ThesisVoxels, the day after the meeting. The first test world followed, a flat voxel plane that generated everything at once with no chunks and no LOD, and it was the least optimised thing I had ever run in play mode. A day later it sat in an octree with LOD, a vertex shader and a renderer that drew chunks of 32 by 32 by 32 voxels. Every run still gave the same terrain, so seeds were next.
 
-### 24 and 25 October: two small tests
+### Two small tests
 
 The first test was about chunk borders. I added extra voxels around each chunk through two settings, `PaddingBefore` and `PaddingAfter`, and compared 32 voxels per side against 34. Without the extra layer a chunk can't see into its neighbour and assumes it is air, so every solid voxel on the chunk's edge gets a face even where the neighbour is rock. From above nothing looks wrong, but from inside the ground the camera stands in a room of stone walls (Figure 1). The 32 version drew about 29 million triangles against 4.1 million for 34 (Measured), so 34 won clearly.
 
@@ -92,15 +92,15 @@ The second test gave me a way to measure quickly. I made a hidden copy of the pr
 
 *Figure 3. Time to build the new chunks after each camera move, with and without Burst.*
 
-### 26 to 28 October: from a surface to a solar system
+### From a surface to a solar system
 
-With the surface working and the speed acceptable, I moved to the real goal on 26 October: a system with a star in the middle, eight to ten planets with moons, and orbits, all from one seed. On 27 October I decided which parameters should vary between planets (noise, size, biome, landscape type and rings) and prototyped the classes that generate the system. By 28 October a `PlanetSettings` struct held all the data of one planet. Every parameter has a minimum and a maximum, the planet's seed picks a value between them, and `PlanetOrbit` gives each planet a fixed orbit round the star at its own speed.
+With the surface working and the speed acceptable, I moved to the real goal: a system with a star in the middle, eight to ten planets with moons, and orbits, all from one seed. The next day I decided which parameters should vary between planets (noise, size, biome, landscape type and rings) and prototyped the classes that generate the system. A day later a `PlanetSettings` struct held all the data of one planet. Every parameter has a minimum and a maximum, the planet's seed picks a value between them, and `PlanetOrbit` gives each planet a fixed orbit round the star at its own speed.
 
 The chain from seed to pixels has stayed the same since then. A system seed decides the star, the number of planets and their orbits. Each planet gets its own seed, one of six landscape types and a set of values drawn between the limits of that type. Those values feed a density function that starts from the distance to the planet's mean surface, which alone would give a perfect ball, and adds the layered noise. The planet is cut into chunks, surface nets places one vertex in every cell the surface crosses, and a shader works out the colour of each pixel from the planet's own values. The order follows McKendrick's talk and the numbers inside it are mine.
 
-### 29 October to 2 November: making the planets differ
+### Making the planets differ
 
-On 29 October I found a star map on NASA's site and had a skybox made from it. The rest of that week went into the look of the planets, and it produced the most useful lesson of the project. My first planets differed mostly in colour (Figure 4). Every value was drawn from the same wide range for every planet, and with many independent values each planet ended up near the middle on most of them, so they averaged out into the same bumpy ball. The fix came straight from the research: six landscape types, each with its own narrower ranges in the spirit of the wiki's Min and Max settings, handed out so that the first six planets of a system always differ. Craters, terraces, colour bands and rings came later for planets that still looked alike. Nineteen planets from two seeds then ran from soft lumps to sharp shards (Seen, Figure 5).
+I found a star map on NASA's site and had a skybox made from it. The days after that went into the look of the planets, and it produced the most useful lesson of the project. My first planets differed mostly in colour (Figure 4). Every value was drawn from the same wide range for every planet, and with many independent values each planet ended up near the middle on most of them, so they averaged out into the same bumpy ball. The fix came straight from the research: six landscape types, each with its own narrower ranges in the spirit of the wiki's Min and Max settings, handed out so that the first six planets of a system always differ. Craters, terraces, colour bands and rings came later for planets that still looked alike. Nineteen planets from two seeds then ran from soft lumps to sharp shards (Seen, Figure 5).
 
 ![Three planets with similar bumpy spiky surfaces in brown, purple and teal](assets/images/similar-1-before.png)
 
@@ -122,19 +122,19 @@ Colour needed a rule as well. Planets that each drew their colours freely clashe
 
 *Figure 7. Seed 7 before (top) and after (bottom) the palette rule.*
 
-The last entry with text in my logbook is the third supervisor meeting on 2 November, and it holds one instruction: scale everything up enormously, to about our own size.
+The last entry with text in my logbook is the third supervisor meeting, and it holds one instruction: scale everything up enormously, to about our own size.
 
-### After the logbook: the scale-up (17 and 18 November)
+### After the logbook: the scale-up
 
-The work on that instruction is from 17 November. Until then a planet was 80 to 300 m in radius, so the horizon was 20 to 33 m away from eye height and a planet was a few hundred steps round (Measured from the code). I first raised the radius to 10 to 40 km and later to 80 to 320 km, and the rest of the system grew with it so that neighbours don't collide.
+Until then a planet was 80 to 300 m in radius, so the horizon was 20 to 33 m away from eye height and a planet was a few hundred steps round (Measured from the code). I first raised the radius to 10 to 40 km and later to 80 to 320 km, and the rest of the system grew with it so that neighbours don't collide.
 
 Bigger numbers broke four things that had worked at the small size, and none of them had anything to do with terrain. Three fixed levels of detail couldn't cover a planet tens of kilometres wide, so a new class, `PlanetLod`, keeps an octree round the camera with cells from 1 m up to several hundred metres. A float is only precise to about 0.1 m far from the origin, so the camera now stays at the origin while the whole system is moved round it (a floating origin). The near clip plane has to shrink to 0.2 m on the ground, and with a far plane millions of metres away the depth buffer can no longer tell a distant planet from empty sky, so the star, the planets and the sky are separated with the stencil buffer. Finally the fly speed follows the altitude, because crossing a system that size at a fixed speed would take hours.
 
 The scale-up also showed that a parameter range is only right for one scale. Tunnel ranges that had been fine on a 300 m planet put a tunnel in nearly every chunk under the ground, and on one mountain planet 80 percent of the triangles were tunnel walls (Measured). The same planet went from 16.7 million triangles to 3.7 million once the tunnels were thinner and further apart.
 
-### After the logbook: terrain, air and caves (20 November)
+### After the logbook: terrain, air and caves
 
-Up to this point the ground was one noise applied everywhere, which read as lumps and not as landscape. On 20 November the density function was rebuilt in layers that match how a planet looks from far away and from close up: a noise as wide as the planet gives continents and ocean basins, stacked ridges give mountain ranges on the land, and hills fill in the rest (Figure 8). A planet's biome, which follows its distance to the star, decides whether its sea is water, ice or lava. The sea is drawn in the shader and isn't part of the mesh.
+Up to this point the ground was one noise applied everywhere, which read as lumps and not as landscape. The density function was then rebuilt in layers that match how a planet looks from far away and from close up: a noise as wide as the planet gives continents and ocean basins, stacked ridges give mountain ranges on the land, and hills fill in the rest (Figure 8). A planet's biome, which follows its distance to the star, decides whether its sea is water, ice or lava. The sea is drawn in the shader and isn't part of the mesh.
 
 ![A planet seen from space with brown continents and a dark blue sea](assets/images/terrain-1-sea-globe.png)
 
@@ -148,7 +148,7 @@ Caves took three attempts in one day. The first rework made them realistic and s
 
 *Figure 9. An opening in a plain that leads down into the cave system.*
 
-### After the logbook: frame rate (2 December)
+### After the logbook: frame rate
 
 On a planet I was getting about 20 frames per second while chunks were being built. Measuring showed that drawing took only 11 to 16 ms of a 25 to 47 ms frame. The cause was that up to 30 chunk jobs were in flight at once, which kept all 15 worker threads busy with long jobs while the engine's own per-frame jobs waited for a free thread. Limiting chunk building to two thirds of the worker threads, counted across all planets together, brought a frame down to 15 to 16 ms from the first second (Measured on an RTX 4070 laptop GPU at 2560 by 1440), and the ground round the camera was finished after about 45 seconds, the same as before. It's the same lesson as the Burst test in a new place: I had guessed at the shaders, and the measurement pointed somewhere else.
 
@@ -158,7 +158,7 @@ A seed gives a whole solar system that you can fly through and land in. Press Pl
 
 ![Three rows, one per seed. Left: a star with small planets around it. Right: one planet of that seed against a starry sky](assets/images/sky-1-in-unity-seeds-1-2-7.png)
 
-*Figure 10. Seeds 1, 2 and 7 at the end of October, before the scale-up. Left: the whole system. Right: planet 5 of that seed.*
+*Figure 10. Seeds 1, 2 and 7 before the scale-up. Left: the whole system. Right: planet 5 of that seed.*
 
 From space a planet shows its continents, its sea and its clouds through a rim of air (Figures 11 and 12). Each of those comes from a drawn value: the radius, the sea level and the kind of sea, the depth and colour of the atmosphere, and the landscape type that sets how tall and how sharp the terrain may be.
 
@@ -216,7 +216,7 @@ The build has limits that I know of. Chunks swap levels of detail in one frame a
 
 Starting again, I would do the evidence work first. A table of observations from the game, and an early look at its data files, which my teacher allowed, would have put Observed claims next to the Documented ones and given the build real numbers to be compared with. I would also give every landscape type its own ranges from the first day, and I would build at full scale from the start, because the floating origin, the depth buffer and the level of detail all had to be redone when the planets grew, and every range tuned at the small scale had to be tuned again.
 
-My logbook called the question approved but not well thought through, and I see why now. "How does No Man's Sky create variation" can't be answered in full from public sources. A question such as "which parameters carry the variation in a small seeded planet generator, and what does that say about No Man's Sky" would have matched what I could test. The logbook also has days with no work on them and stops on 4 November, while the build went on for another month, and a record kept every day would have made this section easier to write and easier to trust.
+My logbook called the question approved but not well thought through, and I see why now. "How does No Man's Sky create variation" can't be answered in full from public sources. A question such as "which parameters carry the variation in a small seeded planet generator, and what does that say about No Man's Sky" would have matched what I could test. The logbook also has days with no work on them and stops before the build did, and a record kept every day would have made this section easier to write and easier to trust.
 
 The next steps follow from the gaps. With the seed fixed I would change one parameter at a time and let the panel report how far each one moves the look, which is the missing half of the answer. After that come a comparison with real values from the game's files and drawing the planet relative to the camera in double precision to remove the shake.
 
