@@ -174,15 +174,15 @@ Pressing Play gives you a whole solar system from one seed. There's a star in th
 
 *Figure 10. Seeds 1, 2 and 7 before the scale-up. Left: the whole system. Right: planet 5 of the same seed.*
 
-The clips below are all from seed 4, which is the seed my scene is set to. They're rendered frame by frame from the hidden copy, like the pictures, and each frame waits a moment for the ground around the camera to finish building. So they show what the world looks like, but they don't show the frame rate or the way the ground pops in while you fly. Clip 1 goes through the ten planets of the system one by one.
+Most of the clips below are from seed 4, which is the seed my scene is set to, and Clips 1 and 2 show other seeds. They're rendered frame by frame from the hidden copy, like the pictures, and each frame waits a moment for the ground around the camera to finish building. So they show what the world looks like, but they don't show the frame rate or the way the ground pops in while you fly. Every video is between 33 and 36 seconds long. Clip 1 is a tour through eight different seeds, with 4.5 seconds for each one.
 
 <div>
-<video autoplay loop muted playsinline controls preload="metadata" poster="assets/clips/planets.jpg" style="max-width: 100%;">
-<source src="assets/clips/planets.mp4" type="video/mp4">
+<video controls loop muted playsinline preload="none" poster="assets/clips/worlds.jpg" style="max-width: 100%;">
+<source src="assets/clips/worlds.mp4" type="video/mp4">
 </video>
 </div>
 
-*Clip 1. The ten planets of seed 4. Each of them gets its landscape type, sea, atmosphere and colours from the seed, and four of them got rings.*
+*Clip 1. One planet from each of eight seeds (1, 5, 3, 7, 13, 12, 6 and 9), 36 seconds. Each one gets its landscape type, sea, atmosphere and colours from its seed. Press play to start it.*
 
 A different seed gives a different system. Clip 2 steps through seeds 1 to 8 and shows the third planet of each one.
 
@@ -232,15 +232,15 @@ Once you're down on the ground you see the landscape itself. Where the terrain i
 
 *Figure 17. Ground with a small arch on the ridge, which a heightmap couldn't produce.*
 
-Clip 4 is a low flight along the coast where Clip 3 ends, 45 metres above the ground.
+Clip 4 is a low flight over the mountains of planet 9, which is a frozen planet 14,000 km from its star. The camera stays about 120 metres above the ground and moves at 330 metres per second.
 
 <div>
-<video controls loop muted playsinline preload="none" poster="assets/clips/flyover.jpg" style="max-width: 100%;">
-<source src="assets/clips/flyover.mp4" type="video/mp4">
+<video controls loop muted playsinline preload="none" poster="assets/clips/peaks.jpg" style="max-width: 100%;">
+<source src="assets/clips/peaks.mp4" type="video/mp4">
 </video>
 </div>
 
-*Clip 4. Flying along the coast of the same planet at 150 metres per second. The dark arc in the sky is the planet's ring. Press play to start it.*
+*Clip 4. Flying over the snow-covered mountains of planet 9 of seed 4, 36 seconds. Press play to start it.*
 
 Some planets have rings, built from dozens of thin bands with gaps between them, and the planet casts a shadow on them (Figure 18).
 
@@ -248,15 +248,15 @@ Some planets have rings, built from dozens of thin bands with gaps between them,
 
 *Figure 18. Rings before (left) and after (right) they were rebuilt with many thin bands and a shadow from the planet.*
 
-The planets and moons move the whole time, but too slowly to see in a short clip, so I sped the orbits up for the last two. In Clip 5 time runs about 1,900 times faster and the two moons of planet 4 go round it. Clip 6 shows the inner planets going round the star at about 1,000 times the normal speed.
+The planets and moons move the whole time, but too slowly to see in a short clip, so I sped the orbits up for the last two. In Clip 5 time runs about 700 times faster, and the camera swings in from 1,500 km to 520 km from planet 4 and goes round it, from the lit side to the night side, so you see the ring and the two moons move. Clip 6 shows the inner planets going round the star at about 1,000 times the normal speed.
 
 <div>
-<video autoplay loop muted playsinline controls preload="metadata" poster="assets/clips/moons.jpg" style="max-width: 100%;">
-<source src="assets/clips/moons.mp4" type="video/mp4">
+<video controls loop muted playsinline preload="none" poster="assets/clips/ringsweep.jpg" style="max-width: 100%;">
+<source src="assets/clips/ringsweep.mp4" type="video/mp4">
 </video>
 </div>
 
-*Clip 5. Planet 4 of seed 4 with its ring and two moons, about 1,900 times faster than in the game. The camera turns with the planet, which is why the stars move.*
+*Clip 5. Planet 4 of seed 4 with its ring and two moons, with the orbits about 700 times faster than in the game, 36 seconds. Press play to start it.*
 
 ![The star with planets and their moons going round it](assets/clips/orbits.gif)
 
