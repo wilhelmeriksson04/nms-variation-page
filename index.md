@@ -174,7 +174,7 @@ Pressing Play gives you a whole solar system from one seed. There's a star in th
 
 *Figure 10. Seeds 1, 2 and 7 before the scale-up. Left: the whole system. Right: planet 5 of the same seed.*
 
-Most of the clips below are from seed 4, which is the seed my scene is set to, and Clips 1 and 2 show other seeds. They're rendered frame by frame from the hidden copy, like the pictures, and each frame waits a moment for the ground around the camera to finish building. So they show what the world looks like, but they don't show the frame rate or the way the ground pops in while you fly. Every video is between 33 and 36 seconds long. Clip 1 is a tour through eight different seeds, with 4.5 seconds for each one.
+Most of the clips below are from seed 4, which is the seed my scene is set to, and Clip 1 shows other seeds. They're rendered frame by frame from the hidden copy, like the pictures, and each frame waits a moment for the ground around the camera to finish building. So they show what the world looks like, but they don't show the frame rate or the way the ground pops in while you fly. Every video is between 33 and 36 seconds long. Clip 1 is a tour through eight different seeds, with 4.5 seconds for each one.
 
 <div>
 <video controls loop muted playsinline preload="none" poster="assets/clips/worlds.jpg" style="max-width: 100%;">
@@ -184,11 +184,15 @@ Most of the clips below are from seed 4, which is the seed my scene is set to, a
 
 *Clip 1. One planet from each of eight seeds (1, 5, 3, 7, 13, 12, 6 and 9), 36 seconds. Each one gets its landscape type, sea, atmosphere and colours from its seed. Press play to start it.*
 
-A different seed gives a different system. Clip 2 steps through seeds 1 to 8 and shows the third planet of each one.
+The planets aren't the only bodies in the system. Clip 2 is a flight over one of the two moons of planet 4. The moon has no air, so the sky is black, and the planet with its clouds and its ring fills most of it. The ring is seen edge-on, which is why it's a thin line. The camera is 170 metres above the ground and moves at 380 metres per second toward the point of the moon that faces the planet, so the planet climbs in the sky.
 
-![The third planet of eight different seeds, shown one after the other](assets/clips/seeds.gif)
+<div>
+<video controls loop muted playsinline preload="none" poster="assets/clips/moon.jpg" style="max-width: 100%;">
+<source src="assets/clips/moon.mp4" type="video/mp4">
+</video>
+</div>
 
-*Clip 2. The third planet in seeds 1 to 8.*
+*Clip 2. Flying over Moon 4.1 of seed 4 with planet 4 in the sky, 36 seconds. Press play to start it.*
 
 From space you can see a planet's continents, its sea and its clouds through the edge of the atmosphere (Figures 11 and 12). All of that comes from values that were drawn for that planet: its radius, the level and type of its sea, the depth and colour of its atmosphere, and the landscape type that sets how tall and how sharp the terrain can get.
 
@@ -248,7 +252,7 @@ Some planets have rings, built from dozens of thin bands with gaps between them,
 
 *Figure 18. Rings before (left) and after (right) they were rebuilt with many thin bands and a shadow from the planet.*
 
-The planets and moons move the whole time, but too slowly to see in a short clip, so I sped the orbits up for the last two. In Clip 5 time runs about 700 times faster, and the camera swings in from 1,500 km to 520 km from planet 4 and goes round it, from the lit side to the night side, so you see the ring and the two moons move. Clip 6 shows the inner planets going round the star at about 1,000 times the normal speed.
+The planets and moons move the whole time, but too slowly to see in a short clip, so I sped the orbits up for the last two. In Clip 5 time runs about 700 times faster, and the camera swings in from 1,500 km to 520 km from planet 4 and goes round it, from the lit side to the night side, so you see the ring and the two moons move. Clip 6 shows the whole system at about 300 times the normal speed, first from the side and then from above, while the camera moves in toward the star.
 
 <div>
 <video controls loop muted playsinline preload="none" poster="assets/clips/ringsweep.jpg" style="max-width: 100%;">
@@ -258,9 +262,13 @@ The planets and moons move the whole time, but too slowly to see in a short clip
 
 *Clip 5. Planet 4 of seed 4 with its ring and two moons, with the orbits about 700 times faster than in the game, 36 seconds. Press play to start it.*
 
-![The star with planets and their moons going round it](assets/clips/orbits.gif)
+<div>
+<video controls loop muted playsinline preload="none" poster="assets/clips/system.jpg" style="max-width: 100%;">
+<source src="assets/clips/system.mp4" type="video/mp4">
+</video>
+</div>
 
-*Clip 6. The inner planets and their moons in orbit round the star, about 1,000 times faster than in the game.*
+*Clip 6. The planets and their moons going round the star, about 300 times faster than in the game, 36 seconds. Press play to start it.*
 
 The part of the build that has most to do with my question is the analysis panel. You open it with Left Alt, and for whichever planet or moon is closest to the camera it lists each parameter with the value that was drawn and says whether that value is low, mid or high in its range. It also shows what kind of sea the planet has, and ends with a line that picks out the values that stand out. This is the part of the panel's text that describes planet 3 of seed 4, the planet in Clips 3 and 4:
 
